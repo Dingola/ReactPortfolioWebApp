@@ -25,6 +25,7 @@ const availableFilters = [
   { id: 'tool', label: 'Tools' },
   { id: 'library', label: 'Libraries' },
   { id: 'web', label: 'Web applications' },
+  { id: 'game', label: 'Games' },
 ] as const satisfies readonly { readonly id: ProjectFilter; readonly label: SourceMessage }[];
 
 function getCenteredCardTransform(card: DOMRect, grid: DOMRect) {

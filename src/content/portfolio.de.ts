@@ -1,3 +1,4 @@
+import { simpleShooterImages } from './simpleShooter';
 import type { PortfolioContent } from './types';
 
 /** German source content for the portfolio. */
@@ -325,6 +326,50 @@ export const germanPortfolioContent = {
       },
       images: [],
       featured: true,
+    },
+    {
+      id: 'simple-shooter',
+      slug: 'simple-shooter',
+      title: 'SimpleShooter',
+      summary:
+        'Ein Multiplayer-Shooter aus der Ich-Perspektive, der im Zweiten Weltkrieg spielt. Ich entwickle das Spiel in meiner Freizeit mit der Unreal Engine 5.',
+      categories: ['game'],
+      technologies: ['Unreal Engine 5', 'C++', 'Blueprints'],
+      details: {
+        goal: 'Einen Ego-Shooter für kleine Gruppen entwickeln, in dem die Spieler einzeln oder in Teams gegeneinander antreten.',
+        problem:
+          'Bei wenigen Spielern hängt das Tempo einer Partie stark vom Aufbau der Karte ab. Auf großen Karten kann es lange dauern, bis sich die Spieler begegnen. Auf sehr engem Raum bleibt wenig Zeit, sich zu orientieren.',
+        solution:
+          'Auf den kompakten Karten verbinden mehrere kurze Wege die einzelnen Bereiche. Je nachdem, ob sich die Spieler in einer engen Passage oder auf einer offenen Fläche begegnen, verändert sich das Tempo der Partie.',
+        features: [
+          'Mehrspielerpartien im lokalen Netzwerk',
+          'Verschiedene Spielmodi, darunter Team-Deathmatch und „Jeder gegen jeden“',
+        ],
+        technicalDecisions: [
+          'Die Partie läuft auf dem Rechner eines Mitspielers. Ein separater Server ist dafür nicht nötig.',
+          'Die Anzeige von Spielzeit und Punktestand richtet sich nach dem gewählten Spielmodus.',
+        ],
+        qualityAssurance: [
+          'Testpartien mit unterschiedlichen Spielerzahlen und Spielmodi',
+          'Automatisierte Tests für die Punktevergabe und die Auswertung der Partien',
+          'Messungen der Bildrate unter Windows',
+        ],
+      },
+      images: simpleShooterImages([
+        {
+          alt: 'Blick durch den nebligen Hauptgraben mit Mündungsfeuer der Thompson neben einem beleuchteten Eingang',
+          caption: 'Hauptgraben in der Dämmerung',
+        },
+        {
+          alt: 'Eine Laterne beleuchtet die Holzbalken im Tunnel und die Thompson im Vordergrund',
+          caption: 'Im Licht der Tunnellaternen',
+        },
+        {
+          alt: 'Blick über den Karabiner auf ein nebliges Feld mit kahlen Baumstämmen',
+          caption: 'Bodennebel über dem offenen Feld',
+        },
+      ]),
+      featured: false,
     },
   ],
   publicRepositories: [

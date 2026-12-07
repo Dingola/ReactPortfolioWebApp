@@ -27,12 +27,12 @@ describe('WorkPage', () => {
       '/work/qt-log-viewer',
     );
     expect(screen.getAllByRole('link', { name: /quellcode/i })).toHaveLength(5);
-    expect(screen.getAllByRole('link', { name: /projekt ansehen/i })).toHaveLength(5);
+    expect(screen.getAllByRole('link', { name: /projekt ansehen/i })).toHaveLength(6);
     expect(screen.getAllByRole('link', { name: /projekt ansehen/i })[0]).toHaveAttribute(
       'href',
       '/work/qt-log-viewer',
     );
-    expect(screen.getAllByRole('button', { name: /bild vergrößern/i })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: /bild vergrößern/i })).toHaveLength(2);
     expect(
       screen.getByRole('heading', { level: 2, name: 'Weitere öffentliche Repositories' }),
     ).toBeInTheDocument();
@@ -61,6 +61,22 @@ describe('WorkPage', () => {
     expect(
       screen.getByRole('link', { name: /^CppTemplate: Repository ansehen$/i }),
     ).toHaveAttribute('href', 'https://github.com/Dingola/CppTemplate');
+  });
+
+  it('shows SimpleShooter in the games filter without a source link', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <MemoryRouter>
+        <WorkPage />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('radio', { name: 'Spiele' }));
+    expect(screen.getByRole('link', { name: 'SimpleShooter' })).toHaveAttribute(
+      'href',
+      '/work/simple-shooter',
+    );
+    expect(screen.getAllByRole('link', { name: /projekt ansehen/i })).toHaveLength(1);
+    expect(screen.queryByRole('link', { name: /quellcode/i })).not.toBeInTheDocument();
   });
 
   it('filters projects by category', async () => {

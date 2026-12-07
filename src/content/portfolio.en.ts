@@ -1,3 +1,4 @@
+import { simpleShooterImages } from './simpleShooter';
 import type { PortfolioContent } from './types';
 
 /** English source content for the portfolio. */
@@ -319,6 +320,50 @@ export const englishPortfolioContent = {
       },
       images: [],
       featured: true,
+    },
+    {
+      id: 'simple-shooter',
+      slug: 'simple-shooter',
+      title: 'SimpleShooter',
+      summary:
+        'A multiplayer first-person shooter set during World War II. I’m developing the game in my spare time using Unreal Engine 5.',
+      categories: ['game'],
+      technologies: ['Unreal Engine 5', 'C++', 'Blueprints'],
+      details: {
+        goal: 'Develop a game for small groups that works well for both team matches and individual competition.',
+        problem:
+          'With only a few players, the size and layout of a map have a strong influence on the pace of a match. Long routes can leave players searching for each other, while cramped spaces give them little time to get their bearings.',
+        solution:
+          'Several short routes connect the different areas of each compact map. The pace of a match varies depending on whether players meet in a narrow passage or out in the open.',
+        features: [
+          'Multiplayer matches over a local network',
+          'Several game modes, including Team Deathmatch and Free-for-All',
+        ],
+        technicalDecisions: [
+          'One player hosts the match on their computer, so no separate server is required.',
+          'The timer and score display adapt to the selected game mode.',
+        ],
+        qualityAssurance: [
+          'Playtests with different group sizes and game modes',
+          'Automated tests for scoring and match results',
+          'Frame rate measurements on Windows',
+        ],
+      },
+      images: simpleShooterImages([
+        {
+          alt: 'A Thompson muzzle flash beside a lit entrance in the foggy main trench',
+          caption: 'Main trench at dusk',
+        },
+        {
+          alt: 'A lantern lights the timber supports in the tunnel and the Thompson in the foreground',
+          caption: 'Lantern light in the tunnel',
+        },
+        {
+          alt: 'View over a carbine across a misty field dotted with bare tree trunks',
+          caption: 'Ground fog over the open field',
+        },
+      ]),
+      featured: false,
     },
   ],
   publicRepositories: [

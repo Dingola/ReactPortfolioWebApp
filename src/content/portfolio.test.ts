@@ -48,18 +48,18 @@ describe('German portfolio content', () => {
     ).toBe(true);
   });
 
-  it('provides detail content and explicit public links for every project', () => {
-    expect(germanPortfolioContent.projects).toHaveLength(5);
+  it('provides project details and checks the available public links', () => {
+    expect(germanPortfolioContent.projects).toHaveLength(6);
 
     for (const project of germanPortfolioContent.projects) {
-      const links: ProjectLinks = project.links;
-
       expect(project.details.goal).not.toHaveLength(0);
       expect(project.details.problem).not.toHaveLength(0);
       expect(project.details.solution).not.toHaveLength(0);
       expect(project.details.features.length).toBeGreaterThan(0);
       expect(project.details.technicalDecisions.length).toBeGreaterThan(0);
       expect(project.details.qualityAssurance.length).toBeGreaterThan(0);
+      if (project.id === 'simple-shooter') continue;
+      const links: ProjectLinks = project.links;
       const repositoryLinks = links.repositories?.map(({ href }) => href) ?? [];
       const publicRepositories = links.repository
         ? [links.repository, ...repositoryLinks]
@@ -78,6 +78,20 @@ describe('German portfolio content', () => {
     expect(
       getProjectBySlug(germanPortfolioContent, 'react-portfolio-web-app')?.links?.live,
     ).toBeUndefined();
+  });
+
+  it('uses the same three SimpleShooter screenshots in both languages', () => {
+    for (const content of [germanPortfolioContent, englishPortfolioContent]) {
+      const project = getProjectBySlug(content, 'simple-shooter');
+      expect(project?.categories).toEqual(['game']);
+      expect(project?.links).toBeUndefined();
+      expect(project?.details).toBeDefined();
+      expect(project?.images.map(({ src }) => src)).toEqual([
+        '/images/projects/simple-shooter/01-hauptgraben-thompson.png',
+        '/images/projects/simple-shooter/02-laternengang-thompson.png',
+        '/images/projects/simple-shooter/03-nebelfeld-karabiner.png',
+      ]);
+    }
   });
 
   it('reports duplicate identifiers, routes, and project slugs', () => {
